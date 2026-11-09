@@ -31,7 +31,8 @@ public class BoardServiceImpl implements BoardService {
     @Override
     @Transactional
     public void update(Board board) {
-        Board b = boardRepository.findById(board.getNum()).orElseThrow(() -> new IllegalArgumentException("not found" + board.getNum()));
+//        Board b = boardRepository.findById(board.getNum()).orElseThrow(() -> new IllegalArgumentException("not found" + board.getNum()));
+        Board b= boardRepository.findById(board.getNum()).get();
         b.setTitle(board.getTitle());
         b.setContent(board.getContent());
     }

@@ -34,7 +34,6 @@ public class BoardController {
 
     @PutMapping("/update")
     public void update(@RequestBody Board board) {
-        System.out.println(board.getTitle()+" "+board.getContent()+" "+board.getNum());
         boardService.update(board);
     }
 }
