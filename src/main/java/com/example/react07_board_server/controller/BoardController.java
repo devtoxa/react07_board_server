@@ -27,8 +27,14 @@ public class BoardController {
     }
 
     //삭제
-    @PostMapping("/delete/{num}")
+    @DeleteMapping("/delete/{num}")
     public void delete(@PathVariable Long num) {
         boardService.delete(num);
+    }
+
+    @PutMapping("/update")
+    public void update(@RequestBody Board board) {
+        System.out.println(board.getTitle()+" "+board.getContent()+" "+board.getNum());
+        boardService.update(board);
     }
 }

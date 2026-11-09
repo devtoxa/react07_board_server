@@ -11,4 +11,6 @@ public interface BoardService {
     List<Board> findAll();
     //삭제
     void delete(Long num);
+
+    void update(Board board);
 }
